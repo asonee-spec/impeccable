@@ -101,7 +101,7 @@ export function loadAllLessons() {
     .filter((d) => d.isDirectory())
     .sort((a, b) => a.name.localeCompare(b.name));
 
-  for (const folder of moduleFolders) {
+  moduleFolders.forEach((folder, folderIndex) => {
     const folderPath = path.join(CONTENT_DIR, folder.name);
     const files = fs
       .readdirSync(folderPath)
@@ -109,16 +109,18 @@ export function loadAllLessons() {
       .sort();
 
     for (const file of files) {
-      lessons.push(loadLessonFile(path.join(folderPath, file), folder.name));
+      const lesson = loadLessonFile(path.join(folderPath, file), folder.name);
+      lesson.moduleFolderIndex = folderIndex;
+      lessons.push(lesson);
     }
-  }
+  });
 
   lessons.sort((a, b) => {
-    if (a.module !== b.module) return a.module.localeCompare(b.module);
+    if (a.moduleFolderIndex !== b.moduleFolderIndex) return a.moduleFolderIndex - b.moduleFolderIndex;
     return a.order - b.order;
   });
 
-  return lessons;
+  return lessons.map(({ moduleFolderIndex, ...lesson }) => lesson);
 }
 
 export function getLessonById(id) {

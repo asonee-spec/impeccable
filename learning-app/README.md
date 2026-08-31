@@ -4,10 +4,11 @@ A personal learning app for going from low-voltage security basics to electrical
 theory, three-phase power, motors, and BAS/controls terminology — built for a
 career move into building automation.
 
-Currently scaffolded: the **fundamentals module** (voltage, current, resistance,
-Ohm's Law) end-to-end — lessons, flashcards, quiz, tutor chat, and spaced-repetition
-progress tracking. Later modules (AC/DC, three-phase, motors, BAS/controls) follow
-the same content format and need no code changes to add.
+Currently built out: **Fundamentals** (voltage, current, resistance, Ohm's Law)
+and **AC/DC** (DC vs. AC, frequency & waveforms, RMS voltage, AC power basics) —
+lessons, flashcards, quiz, tutor chat, and spaced-repetition progress tracking,
+all end-to-end. Later modules (three-phase, motors, BAS/controls) follow the
+same content format and need no code changes to add.
 
 ## Structure
 
@@ -19,6 +20,11 @@ learning-app/
       02-current.md
       03-resistance.md
       04-ohms-law.md
+    02-ac-dc/
+      01-dc-vs-ac.md
+      02-frequency-and-waveforms.md
+      03-rms-voltage.md
+      04-ac-power-basics.md
   server/                    # Express API
     lib/
       content.js              # parses lesson markdown -> lesson/flashcards/quiz
